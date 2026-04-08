@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import AntdRegistry from "./providers/AntdRegistry";
 import ReactQueryProvider from "./providers/ReactQueryProvider";
+import ReduxProvider from "./providers/ReduxProvider";
 import MainLayout from "./components/MainLayout";
 
 const inter = Inter({
@@ -23,11 +24,13 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${inter.variable} h-full`}>
       <body style={{ margin: 0, padding: 0, minHeight: "100vh" }}>
-        <ReactQueryProvider>
-          <AntdRegistry>
-            <MainLayout>{children}</MainLayout>
-          </AntdRegistry>
-        </ReactQueryProvider>
+        <ReduxProvider>
+          <ReactQueryProvider>
+            <AntdRegistry>
+              <MainLayout>{children}</MainLayout>
+            </AntdRegistry>
+          </ReactQueryProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

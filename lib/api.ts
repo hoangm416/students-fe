@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Student, Subject } from './types';
 
-const API_URL = 'http://localhost:4000/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const api = axios.create({
   baseURL: API_URL,
@@ -12,7 +12,8 @@ const api = axios.create({
 
 export const getStudents = async (): Promise<Student[]> => {
   const { data } = await api.get('/students');
-  return data.data; // Assumes wrapped in data
+  console.log("Students data",data);
+  return data.data;
 };
 
 export const getStudent = async (id: number): Promise<Student> => {

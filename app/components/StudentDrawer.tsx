@@ -134,7 +134,7 @@ export default function StudentDrawer({ student, open, onClose }: StudentDrawerP
               title="GPA"
               value={student.gpa}
               precision={2}
-              valueStyle={{ color: '#7c3aed', fontWeight: 700 }}
+              styles={{ content: { color: '#7c3aed', fontWeight: 700 } }}
             />
             <GpaTag gpa={student.gpa || 0} />
           </div>
@@ -153,7 +153,7 @@ export default function StudentDrawer({ student, open, onClose }: StudentDrawerP
               title="ĐTB Quá trình"
               value={avgProcess}
               precision={2}
-              valueStyle={{ color: '#0ea5e9', fontWeight: 700 }}
+              styles={{ content: { color: '#0ea5e9', fontWeight: 700 } }}
             />
           </div>
         </Col>
@@ -171,7 +171,7 @@ export default function StudentDrawer({ student, open, onClose }: StudentDrawerP
               title="ĐTB Cuối kỳ"
               value={avgFinal}
               precision={2}
-              valueStyle={{ color: '#10b981', fontWeight: 700 }}
+              styles={{ content: { color: '#10b981', fontWeight: 700 } }}
             />
           </div>
         </Col>
@@ -187,7 +187,7 @@ export default function StudentDrawer({ student, open, onClose }: StudentDrawerP
           boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
         }}
       >
-        <Descriptions column={1} size="small" colon={false} labelStyle={{ width: 140 }}>
+        <Descriptions column={1} size="small" colon={false} styles={{ label: { width: 140 } }}>
           <Descriptions.Item
             label={
               <Space>

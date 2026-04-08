@@ -27,10 +27,10 @@ import {
   CloseCircleOutlined
 } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { Student } from '@/lib/types';
 import { getStudents, deleteStudent } from '@/lib/api';
 import GpaTag from '../components/GpaTag';
-import StudentDrawer from '../components/StudentDrawer';
 import StudentModal from '../components/StudentModal';
 
 const { Title, Text } = Typography;
@@ -50,7 +50,7 @@ export default function StudentsPageClient() {
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 4;
   
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
 
@@ -141,8 +141,7 @@ export default function StudentsPageClient() {
                 borderRadius: 8,
               }}
               onClick={() => {
-                setSelectedStudent(record);
-                setDrawerOpen(true);
+                router.push(`/students/${record.id}`);
               }}
             />
           </Tooltip>
@@ -384,11 +383,7 @@ export default function StudentsPageClient() {
         </Card>
       </div>
 
-      <StudentDrawer
-        student={selectedStudent}
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-      />
+
 
       <StudentModal
         open={modalOpen}

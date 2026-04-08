@@ -64,7 +64,7 @@ export default function SubjectModal({ open, onClose, subject, studentId }: Subj
       onCancel={onClose}
       onOk={() => form.submit()}
       confirmLoading={createMutation.isPending || updateMutation.isPending}
-      destroyOnClose
+      destroyOnHidden
     >
       <Form
         form={form}
